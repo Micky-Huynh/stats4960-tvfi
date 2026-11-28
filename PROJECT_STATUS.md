@@ -107,7 +107,7 @@ Three **separate** tracks over a user-chosen lag interval (Ridge / PCA-curve / P
 - Team sync: ~1 bp prediction error **accepted** vs 25 bp trigger (Granola post-Nathan)
 
 ### Post-Nathan actions (from team sync)
-- **PV-basis weights** — **Done** in `pipeline/metrics.py` (1–5 30% … 26–30 5%); back-test refreshed (~3.9/yr). **Allison** regenerates report (trigger formula as equation)
+- **PV-basis weights** — **Done** in `pipeline/metrics.py` (1–5 30% … 16–20 12% / 21–25 8% … 26–30 5%); mid-bucket refinement from chat table. Back-test fire table may need a refresh under the new mid weights. **Allison** regenerates report (trigger formula as equation)
 - **Sawyer** → four profitability scenarios to Nathan Mon 23 Nov
 - Deadlines: report **30 Nov noon**; presentation **1 Dec**
 

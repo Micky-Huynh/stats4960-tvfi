@@ -24,11 +24,11 @@ where `r_t` is the column-J annual forward rate at year `t` and `w_t` is the per
 | 1–5 | **30%** | 6% | High |
 | 6–10 | **25%** | 5% | High |
 | 11–15 | **20%** | 4% | Medium–High |
-| 16–20 | **15%** | 3% | Medium |
-| 21–25 | **5%** | 1% | Low |
+| 16–20 | **12%** | 2.4% | Medium |
+| 21–25 | **8%** | 1.6% | Low–Medium |
 | 26–30 | **5%** | 1% | Low |
 
-Present-value / short-end basis (Sawyer suggestion; Ethan agreed post-Nathan). Years 1–10 carry **55%** of T; years 21–30 only **10%**.
+Present-value / short-end basis (Sawyer suggestion; Ethan agreed post-Nathan). Years 1–10 carry **55%** of T; years 21–30 carry **13%**. Mid buckets refined from 15%/5% → 12%/8% so years 16–25 stay **20%** total with a smoother step-down.
 
 **Diagnostics (reported, do not drive overall status):**
 
@@ -78,7 +78,9 @@ Post-Nathan team sync flipped the liability weights from a long-end / pension-he
 | 50 | 4 | 0.57 |
 | 60 | 3 | 0.43 |
 
-### Primary fires at X = 25 (27) — re-run 2026-11-24 (PV weights)
+### Primary fires at X = 25 (27) — re-run 2026-11-24 (PV weights; pre mid-bucket 12%/8% refinement)
+
+> Fire counts and T values below were produced under the earlier mid-bucket split (16–20 **15%** / 21–25 **5%**). Re-run `python3 -m pipeline.backtest_trigger` after adopting 12%/8% if you need an updated fire table.
 
 | as_of | T | S (signed) | Largest bucket mean \|Δ\| | Bucket |
 |-------|---|------------|---------------------------|--------|
