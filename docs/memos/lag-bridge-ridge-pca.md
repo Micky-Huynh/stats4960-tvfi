@@ -54,6 +54,8 @@ Artifacts:
 
 Wire into `--rebuilt` only after back-test beats hold + shift on TVFI history and Nathan signs off.
 
+**Withhold 10/15 bd horse-race (2026-11-30):** `python3 -m pipeline.lag_withhold_backtest` → ridge mean RMSE **1.63 / 1.85 bp** vs keyed shift **1.72 / 2.03 bp** (hold **9.1 / 11.3 bp**). Ridge slightly ahead of shift; not enough alone to change the production default. Details in `docs/memos/lag-bridge-bootstrap.md`.
+
 ---
 
 ## 5. Caveats

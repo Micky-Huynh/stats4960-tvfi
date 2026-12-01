@@ -2,7 +2,7 @@
 
 **Course:** STATS 4960 · Group 5 × Thames Valley Financial Inc.  
 **Repo:** [Micky-Huynh/stats4960-tvfi](https://github.com/Micky-Huynh/stats4960-tvfi)  
-**Last updated:** 2026-11-24
+**Last updated:** 2026-11-28
 
 **Goal (one line):** Daily Canadian risk-free + Fiera construction → Slope annual forwards (column J) → cheap no-Slope trigger → insurer VoNB / Net CSM / CaPM → dashboard via `monitor_snapshot.json`.
 
@@ -20,9 +20,9 @@
 - Fiera history → curve metrics → trigger → `monitor_snapshot.json`
 - Writes canonical snapshot to `data/monitor/` and copies into the dashboard folder
 - **Column J builder** (`pipeline/curve_builder.py`): `--rf fiera|boc`; Fiera fixture validates vs published J (~0 bp error). Outputs under `data/curves/`
-- **Rebuilt snapshot (Wave 4):** `python3 -m pipeline.build_monitor_snapshot --rebuilt` **auto-prefers BoC RF** when `data/risk_free/` has a snapshot (`--rf auto|boc|fiera`). Latest (2026-11-24): `Fiera-20261030-R01`, **`TRIGGERED`**, `rf_source=boc_zero_coupon_csv+valet_lag_bridge`, weighted T ≈ **28.2 bp** (≥ 25)
+- **Rebuilt snapshot (Wave 4):** `python3 -m pipeline.build_monitor_snapshot --rebuilt` **auto-prefers BoC RF** when `data/risk_free/` has a snapshot (`--rf auto|boc|fiera`). Latest (2026-11-28): `Fiera-20261030-R01`, **`TRIGGERED`**, `rf_source=boc_zero_coupon_csv+valet_lag_bridge`, weighted T ≈ **31.8 bp** (≥ 25; Valet bridge 2026-11-10 → 2026-11-26)
 - **Decision log:** each build writes `data/decisions/YYYY-MM-DD.json`; snapshot carries `decision` + `profitability` hooks (`profitability.status=not_run` until Slope exports exist)
-- **Calibrated trigger** (`pipeline/trigger.py`): primary rule liability-weighted |Δ| **T ≥ 25 bp** (~**3.9** fires/year over years 1–30; **PV-basis** weights post-Nathan / Ethan 2026-11-20). Diagnostics: max bucket mean |Δ| **40 bp**, |2s10s| 40 bp, signed S (no threshold). Bucket does **not** fire alone. Back-test: `python3 -m pipeline.backtest_trigger`
+- **Calibrated trigger** (`pipeline/trigger.py`): primary rule liability-weighted |Δ| **T ≥ 25 bp** (~**3.71** fires/year over years 1–30; **PV-basis** + mid-bucket 12%/8%). Diagnostics: max bucket mean |Δ| **40 bp**, |2s10s| 40 bp, signed S (no threshold). Bucket does **not** fire alone. Back-test: `python3 -m pipeline.backtest_trigger`
 
 ### Dashboard
 - Static prototype: `Dashboard UI/Group5_Monitoring_Dashboard/`
@@ -107,7 +107,7 @@ Three **separate** tracks over a user-chosen lag interval (Ridge / PCA-curve / P
 - Team sync: ~1 bp prediction error **accepted** vs 25 bp trigger (Granola post-Nathan)
 
 ### Post-Nathan actions (from team sync)
-- **PV-basis weights** — **Done** in `pipeline/metrics.py` (1–5 30% … 16–20 12% / 21–25 8% … 26–30 5%); mid-bucket refinement from chat table. Back-test fire table may need a refresh under the new mid weights. **Allison** regenerates report (trigger formula as equation)
+- **PV-basis weights** — **Done** in `pipeline/metrics.py` (1–5 30% … 16–20 12% / 21–25 8% … 26–30 5%); back-test refreshed 2026-11-28 → **26/84 ≈ 3.71/yr** at T ≥ 25 (was 27/84; only 2021-06-30 dropped). **Allison** regenerates report (trigger formula as equation)
 - **Sawyer** → four profitability scenarios to Nathan Mon 23 Nov
 - Deadlines: report **30 Nov noon**; presentation **1 Dec**
 
@@ -125,9 +125,9 @@ Ready to send: `docs/partner-review/2026-11-20/`
 
 - Sign-off checklist (H / RF / trigger 25+40) in that folder’s `README.md`
 - Memos copied under `memos/`
-- Back-test at 25 bp: `artifacts/backtest_trigger_25bp.txt` (27/84 ≈ **3.86**/yr under PV weights)
+- Back-test at 25 bp: `artifacts/backtest_trigger_25bp.txt` (26/84 ≈ **3.71**/yr under PV + 12%/8% mid weights)
 - Slope-ready baseline + implied workbooks under `slope_inputs/` (unique names; Fiera-validated J ≈ 0 bp)
-- Latest rebuilt snapshot in pack: **TRIGGERED** (T ≈ 25.24 bp)
+- Latest rebuilt snapshot in pack: **TRIGGERED** (T ≈ **31.8** bp)
 
 ## What’s next
 

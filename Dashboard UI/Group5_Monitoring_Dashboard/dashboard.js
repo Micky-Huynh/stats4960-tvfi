@@ -181,15 +181,14 @@ const TRIGGER_STATUS = {
 
 const LAG_BOOT_METHODS = ['ridge', 'pca', 'pca_ridge'];
 
+// Chart legend / default tracks: Known BoC + Production Valet + the two main
+// experimental predictions (Ridge MLR, PCA). PCA+Ridge and bootstrap "fwd"
+// series stay available in method cards / Excel, but are not plotted here.
 const LAG_BOOT_SERIES_META = {
   current: { label: 'Known BoC (held)', color: '#6f8696', dashed: false },
   production: { label: 'Production Valet shift', color: '#5b6b7c', dashed: true },
-  ridge: { label: 'Ridge predicted', color: '#2c7a71', dashed: false },
+  ridge: { label: 'Ridge MLR predicted', color: '#2c7a71', dashed: false },
   pca: { label: 'PCA predicted', color: '#b07a28', dashed: false },
-  pca_ridge: { label: 'PCA+Ridge predicted', color: '#213851', dashed: false },
-  ridge_fwd: { label: 'Ridge fwd', color: '#2c7a71', dashed: true },
-  pca_fwd: { label: 'PCA fwd', color: '#b07a28', dashed: true },
-  pca_ridge_fwd: { label: 'PCA+Ridge fwd', color: '#213851', dashed: true },
 };
 
 const state = {
@@ -209,7 +208,7 @@ const state = {
     production: true,
     ridge: true,
     pca: true,
-    pca_ridge: true,
+    pca_ridge: false,
     ridge_fwd: false,
     pca_fwd: false,
     pca_ridge_fwd: false,
@@ -1107,7 +1106,7 @@ function renderLagBootstrap() {
     ['Production shift', hasShift ? 'loaded' : '—'],
   ]);
   $('#lagBootMetaNote').textContent =
-    'Held BoC (current) stops at rf_asof. Predicted Ridge / PCA / PCA+Ridge continue through the lag. Keyed Valet shift remains the --rebuilt default.';
+    'Held BoC (current) stops at rf_asof. Chart shows Production Valet + Ridge MLR + PCA through the lag (PCA+Ridge / fwd tracks omitted). Keyed Valet shift remains the --rebuilt default.';
   desc.textContent =
     `Held BoC cutoff ${fmtDate(rfAsOf) || '—'} · predictions through Valet ${fmtDate(lb.selectedDay) || '—'} (experimental).`;
 
@@ -1185,6 +1184,8 @@ function buildLagBootTimeSeries(byMethod, tenor) {
   const days = (lb && lb.days) || [];
   const cache = (lb && lb.dayCache) || {};
   LAG_BOOT_UI.forEach((ui) => {
+    // Only plot series listed in LAG_BOOT_SERIES_META (Ridge MLR + PCA).
+    if (!LAG_BOOT_SERIES_META[ui.key]) return;
     if (vis[ui.key] === false) return;
     const pts = [];
     // Start at last known BoC so the prediction visually continues past the cutoff.
@@ -1203,11 +1204,12 @@ function buildLagBootTimeSeries(byMethod, tenor) {
       if (day && isNum(pct) && !(rfAsOf && day <= rfAsOf)) pts.push({ t: day, pct });
     }
     if (pts.length > (anchorPt ? 1 : 0)) {
+      const meta = LAG_BOOT_SERIES_META[ui.key];
       series.push({
         key: ui.key,
-        label: `${ui.label} predicted`,
-        color: ui.color,
-        dashed: false,
+        label: meta.label,
+        color: meta.color,
+        dashed: !!meta.dashed,
         cutoff: false,
         points: pts.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0)),
       });
@@ -1260,9 +1262,12 @@ function buildLagBootMaturitySeries(byMethod, day) {
   }
 
   LAG_BOOT_UI.forEach((ui) => {
+    // Only plot series listed in LAG_BOOT_SERIES_META (Ridge MLR + PCA).
+    if (!LAG_BOOT_SERIES_META[ui.key]) return;
     if (vis[ui.key] === false) return;
     const payload = byMethod[ui.key];
     if (!payload) return;
+    const meta = LAG_BOOT_SERIES_META[ui.key];
     const zeros = (payload.predicted_zeros_annual_effective || [])
       .map((r) => ({
         year: Number(r.year),
@@ -1272,31 +1277,14 @@ function buildLagBootMaturitySeries(byMethod, day) {
     if (zeros.length) {
       series.push({
         key: ui.key,
-        label: `${ui.label} predicted spot`,
-        color: ui.color,
-        dashed: false,
+        label: meta.label,
+        color: meta.color,
+        dashed: !!meta.dashed,
         cutoff: false,
         points: zeros,
       });
     }
-    if (vis[`${ui.key}_fwd`] !== false) {
-      const fwds = (payload.bootstrap || [])
-        .map((r) => ({
-          year: Number(r.year),
-          pct: isNum(r.forward_1y) ? Number(r.forward_1y) * 100 : null,
-        }))
-        .filter((r) => isNum(r.year) && isNum(r.pct));
-      if (fwds.length) {
-        series.push({
-          key: `${ui.key}_fwd`,
-          label: `${ui.label} boot fwd`,
-          color: ui.color,
-          dashed: true,
-          cutoff: false,
-          points: fwds,
-        });
-      }
-    }
+    // Bootstrap 1y-forward tracks intentionally omitted from the chart (legend clutter).
   });
 
   return { series, rfAsOf, axis: 'maturity', day };

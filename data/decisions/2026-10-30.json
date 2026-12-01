@@ -4,16 +4,16 @@
   "pricing_basis_date": "2026-09-29",
   "measure": "weighted_abs_change_bp",
   "threshold_bp": 25.0,
-  "value_bp": 28.21,
+  "value_bp": 31.83,
   "metrics": {
-    "weighted_abs_change_bp": 28.21,
-    "weighted_signed_change_bp": -27.04,
-    "max_bucket_abs_change_bp": 44.2,
+    "weighted_abs_change_bp": 31.83,
+    "weighted_signed_change_bp": -30.56,
+    "max_bucket_abs_change_bp": 49.98,
     "max_bucket_label": "16-20",
-    "abs_mean_change_bp": 26.06,
-    "max_abs_change_bp": 48.49,
+    "abs_mean_change_bp": 29.23,
+    "max_abs_change_bp": 59.09,
     "max_maturity": 5,
-    "abs_twist_2s10s_bp": 16.75,
+    "abs_twist_2s10s_bp": 2.31,
     "thresholds_active": true,
     "thresholds_calibrated": true,
     "thresholds_provisional": false
@@ -24,7 +24,7 @@
       "label": "Weighted |\u0394| T (primary)",
       "metric": "weighted_abs_change_bp",
       "threshold_bp": 25.0,
-      "value_bp": 28.21,
+      "value_bp": 31.83,
       "status": "BREACH",
       "role": "primary"
     },
@@ -33,7 +33,7 @@
       "label": "Largest bucket mean |\u0394| (16-20)",
       "metric": "max_bucket_abs_change_bp",
       "threshold_bp": 40.0,
-      "value_bp": 44.2,
+      "value_bp": 49.98,
       "status": "BREACH",
       "role": "diagnostic"
     },
@@ -42,7 +42,7 @@
       "label": "Curve shape / twist (diagnostic)",
       "metric": "abs_twist_2s10s_bp",
       "threshold_bp": 40.0,
-      "value_bp": 16.75,
+      "value_bp": 2.31,
       "status": "PASS",
       "role": "diagnostic"
     },
@@ -51,7 +51,7 @@
       "label": "Signed weighted \u0394 S (direction)",
       "metric": "weighted_signed_change_bp",
       "threshold_bp": null,
-      "value_bp": -27.04,
+      "value_bp": -30.56,
       "status": "NOT_EVALUATED",
       "role": "diagnostic"
     }
@@ -74,5 +74,5 @@
     "source": "Fiera CIA IFRS 17 method workbook (Canada par + Illiquid col J)"
   },
   "notes": "Generated with pipeline.build_monitor_snapshot; primary measure is calibrated weighted |\u0394| T (curve-only).",
-  "written_at": "2026-11-24T11:06:24-05:00"
+  "written_at": "2026-11-28T13:32:50-05:00"
 }

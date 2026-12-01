@@ -1,0 +1,23 @@
+Lag withhold backtest — ridge / pca_ridge / keyed shift vs later BoC
+Generated: 2026-11-30
+Panel: 2025-07-18 → 2026-11-10 (n=323)
+Feature mode: levels_delta
+
+=== horizon ≈ 10 business days ===
+n=294  mean lag=9.9 bd / 13.9 cal
+method        mean_rmse     median    %best  %beat_shift
+hold               9.13       6.98     0.7%         1.7%
+keyed_shift        1.72       1.58    42.5%            —
+ridge              1.63       1.43    43.2%        55.1%
+pca_ridge          1.88       1.64    13.6%        43.9%
+best by mean RMSE: ridge
+
+=== horizon ≈ 15 business days ===
+n=290  mean lag=14.9 bd / 20.9 cal
+method        mean_rmse     median    %best  %beat_shift
+hold              11.33      10.18     0.7%         1.4%
+keyed_shift        2.03       1.87    38.3%            —
+ridge              1.85       1.64    46.6%        60.3%
+pca_ridge          2.10       1.82    14.5%        46.6%
+best by mean RMSE: ridge
+

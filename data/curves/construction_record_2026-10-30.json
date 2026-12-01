@@ -1,43 +1,43 @@
 {
   "as_of": "2026-10-30",
   "rf_source": "boc_zero_coupon_csv+valet_lag_bridge",
-  "rf_as_of": "2026-11-04",
-  "rf_effective_as_of": "2026-11-04+valet_2026-11-23",
+  "rf_as_of": "2026-11-10",
+  "rf_effective_as_of": "2026-11-10+valet_2026-11-26",
   "premium_policy": "hold_latest_publication",
   "premium_as_of": "2026-10-30",
   "params_as_of": "2026-10-30",
-  "lag_note": "BoC zero-coupon CSV typically refreshes Thursday ~16:30 ET with ~2-week publication lag; hold last published curve as rf_asof. Lag bridge ON: Valet key-rate shift (base 2026-11-04 \u2192 live 2026-11-23; max|\u0394|=3.0 bp).",
+  "lag_note": "BoC zero-coupon CSV typically refreshes Thursday ~16:30 ET with ~2-week publication lag; hold last published curve as rf_asof. Lag bridge ON: Valet key-rate shift (base 2026-11-10 \u2192 live 2026-11-26; max|\u0394|=8.0 bp).",
   "lag_bridge": {
     "method": "valet_keyed_shift_v1",
     "method_note": "Hold BoC zeros at rf_asof; add piecewise-linear key-rate shifts from Valet benchmark \u0394 (live \u2212 on/before rf_asof) at 2/3/5/7/10/30y. Soft-fails to unshifted BoC if Valet unavailable.",
     "applied": true,
     "enabled": true,
-    "rf_asof": "2026-11-04",
-    "publish_lag_days": 16,
+    "rf_asof": "2026-11-10",
+    "publish_lag_days": 18,
     "primary_rf_source": "boc_zero_coupon_csv",
-    "valet_live_asof": "2026-11-23",
+    "valet_live_asof": "2026-11-26",
     "valet_source_url": "https://www.bankofcanada.ca/valet/observations/group/bond_yields_benchmark/json?recent=60",
-    "valet_base_asof": "2026-11-04",
+    "valet_base_asof": "2026-11-10",
     "reason": "lag present and Valet newer than rf_asof",
     "anchor_delta_bp": {
-      "2": -1.0000000000000286,
+      "2": -1.999999999999988,
       "3": -1.999999999999988,
-      "5": -2.0000000000000573,
-      "7": -3.0000000000000164,
-      "10": -2.0000000000000573,
-      "30": -0.9999999999999593
+      "5": -5.999999999999964,
+      "7": -6.000000000000033,
+      "10": -8.000000000000021,
+      "30": -4.999999999999935
     },
     "shift_bp_sample": {
-      "1": -1.0000000000000286,
-      "2": -1.0000000000000286,
-      "5": -2.0000000000000573,
-      "10": -2.0000000000000573,
-      "20": -1.5000000000000082,
-      "30": -0.9999999999999593
+      "1": -1.999999999999988,
+      "2": -1.999999999999988,
+      "5": -5.999999999999964,
+      "10": -8.000000000000021,
+      "20": -6.499999999999978,
+      "30": -4.999999999999935
     },
-    "mean_abs_shift_bp": 1.666666666666681,
-    "max_abs_shift_bp": 3.0000000000000164
+    "mean_abs_shift_bp": 5.949999999999984,
+    "max_abs_shift_bp": 8.000000000000021
   },
-  "xlsx_path": "/Users/mickle/Desktop/STATS4960/TVFI/data/curves/illiquid_col_j_boc_rf_2026-11-04_valet_2026-11-23_h_2026-10-30.xlsx",
-  "csv_path": "/Users/mickle/Desktop/STATS4960/TVFI/data/curves/illiquid_col_j_boc_rf_2026-11-04_valet_2026-11-23_h_2026-10-30.csv"
+  "xlsx_path": "/Users/mickle/Desktop/STATS4960/TVFI/data/curves/illiquid_col_j_boc_rf_2026-11-10_valet_2026-11-26_h_2026-10-30.xlsx",
+  "csv_path": "/Users/mickle/Desktop/STATS4960/TVFI/data/curves/illiquid_col_j_boc_rf_2026-11-10_valet_2026-11-26_h_2026-10-30.csv"
 }

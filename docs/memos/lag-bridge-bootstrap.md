@@ -126,11 +126,34 @@ Walk-forward residuals at each tenor year 1…30 (n≈216 days).
 
 Mean SE across all 30 tenors ≈ **0.06 bp**. Pooled P90|e| ≈ **1.5 bp**. Front end (1y) is noisiest; belly/long ≈ 0.05–0.07 SE.
 
+### Withhold 10–15 business days (multi-day lag horse-race) — 2026-11-30
+
+The one-step walk-forward above does **not** prove behaviour over a real publish lag. Next test (now implemented):
+
+```bash
+python3 -m pipeline.lag_withhold_backtest
+# → data/curves/lag_withhold_backtest.json
+```
+
+Protocol: for each later-published BoC date *t*, find held BoC date *h* ≈ H business days earlier; train ridge / pca_ridge **only through *h***; at *t* score **hold**, **keyed Valet shift**, **ridge**, and **pca_ridge** against published BoC zeros. Panel: aligned BoC↔Valet 2025-07-18 → 2026-11-10 (n=323).
+
+| Horizon | n | Hold mean RMSE | Keyed shift | Ridge | PCA+Ridge | Best |
+|--------:|--:|---------------:|------------:|------:|----------:|------|
+| **≈10 bd** (~14 cal) | 294 | 9.13 bp | 1.72 bp | **1.63 bp** | 1.88 bp | ridge (best on 43% of days; beats shift 55%) |
+| **≈15 bd** (~21 cal) | 290 | 11.33 bp | 2.03 bp | **1.85 bp** | 2.10 bp | ridge (best on 47% of days; beats shift 60%) |
+
+Takeaways:
+
+- Freeze-only **hold** is much worse once the lag is multi-day (≈9–11 bp).  
+- **Keyed shift** already closes most of that gap (≈1.7–2.0 bp) — production default remains defensible.  
+- **Ridge** edges shift slightly on mean RMSE and wins a plurality of days; **pca_ridge** is competitive but does not beat shift on average.  
+- Still ≪ 25 bp trigger; neither model is required to fire Slope. Keep keyed shift as `--rebuilt` default until partner asks to switch.
+
 ---
 
 ## 6. Caveats
 
-- Requires trained pickles from `lag_bridge_mlr` (`data/models/`, gitignored).  
+- Requires trained pickles from `lag_bridge_mlr` (`data/models/`, gitignored) for live predict; withhold backtest fits in-memory per window.  
 - PCA-only track uses Valet **interpolation** then eigenspace projection — not the same as pca_ridge. **Fails** the backtest.  
 - Bootstrapped forwards are RF-side; illiquid col J still needs held H (`--build-j`).  
 - Not wired as `--rebuilt` default until partner sign-off.
